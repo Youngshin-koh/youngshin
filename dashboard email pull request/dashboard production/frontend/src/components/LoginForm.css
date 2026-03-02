@@ -1,0 +1,128 @@
+/* Full-page center layout */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url("/background.png") center/cover no-repeat;
+}
+
+/* Card container */
+.login-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+/* Logo and brand text */
+.company-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e47200;
+}
+
+.brand-subtitle {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* Form container */
+.login-form {
+  text-align: left;
+}
+
+/* Labels */
+.login-form label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Inputs */
+.login-form input {
+  width: 100%;
+  font-size: 1rem;          /* Bigger text */
+  padding: 0.75rem;         /* Equal padding */
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+/* Password input wrapper */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 40px; /* Space for the eye icon */
+}
+
+/* Eye icon inside password input */
+.eye-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #555;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.eye-icon:hover {
+  color: #000;
+}
+
+/* Buttons (Login + Forgot password) */
+.primary,
+.secondary {
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+}
+
+.primary {
+  background: #e47200;
+  color: white;
+  border: none;
+}
+
+.secondary {
+  background: white;
+  color: #e47200;
+  border: 1px solid #e47200;
+  font-weight: 600;
+}
+
+/* Error message */
+.error {
+  margin: 6px 0 8px;
+  color: #c02626;
+  font-size: 0.9rem;
+}
+
+/* Note text at the bottom */
+.login-note {
+  font-size: 0.75rem;
+  color: #666;
+  text-align: center;
+}

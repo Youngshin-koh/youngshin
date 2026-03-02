@@ -1,0 +1,132 @@
+/* frontend/src/styles/layout.css */
+
+/* Reusable layout constants */
+:root {
+  --header-h: 60px;     /* header height */
+  --sidebar-w: 260px;   /* sidebar width */
+}
+
+/* App: header row + main row */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f7f7f8;
+}
+
+/* HEADER (spans full width, centered, no gap with sidebar) */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;                 /* above sidebar/content */
+  height: var(--header-h);
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+
+  /* center whatever Header.tsx renders */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+
+/* MAIN ROW container (everything below header) */
+.app-main {
+  position: relative;
+  height: calc(100vh - var(--header-h));
+}
+
+/* ----- Fixed Sidebar (lives inside .app-main) ----- */
+.sidebar {
+  position: fixed;
+  top: var(--header-h);         /* sits directly under the header */
+  left: 0;
+  width: var(--sidebar-w);
+  height: calc(100vh - var(--header-h));
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;             /* children handle their own scroll */
+}
+
+/* Sidebar sections */
+.sidebar .filters {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px;
+}
+
+.sidebar .sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid #eee;
+  background: #fafafa;
+}
+
+/* ----- Content area (to the right of the fixed sidebar) ----- */
+.app-content {
+  position: relative;
+  height: calc(100vh - var(--header-h));
+  margin-left: var(--sidebar-w);    /* align with fixed sidebar */
+  padding: 16px;
+  overflow: auto;                   /* page scroll */
+  background: transparent;
+}
+
+/* Tables: column resize handle (unchanged) */
+.grid {
+  table-layout: fixed;
+}
+.grid th {
+  position: relative;
+}
+.grid th .col-resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* --- Global Aquila watermark for any page using .respond-wrapper --- */
+.respond-wrapper { position: relative; z-index: 1; }
+
+.respond-wrapper::before {
+  content: "";
+  position: fixed;                /* behind the page; not tied to scroll inside cards */
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/aquila-watermark.png");   /* public/aquila-watermark.png */
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 60vw;          /* same scale as other tabs */
+  opacity: 0.20;                  /* subtle, matches your screenshot */
+  z-index: 0;
+}
+
+.respond-wrapper > * {
+  position: relative;
+  z-index: 1;                     /* keep content above the watermark */
+}
+
+/* --- Overview: put watermark above cards/charts so it's visible --- */
+.overview-wrap.respond-wrapper::before {
+  z-index: 5;                     /* above page content */
+  opacity: 0.20;                  /* tweak to taste */
+  pointer-events: none;
+  /* Optional: keep it out of the very top area */
+  /* inset: 60px 16px 16px 16px; */
+}
+
+/* Put the watermark ABOVE the content on these pages (same as Overview) */
+.zone-wrap.respond-wrapper::before,
+.rollforward-wrap.respond-wrapper::before,
+.entity-summary.respond-wrapper::before {
+  z-index: 5;            /* above page content */
+  opacity: 0.20;         /* match Overview’s subtlety */
+  pointer-events: none;  /* don’t block clicks/scrolls */
+}
+

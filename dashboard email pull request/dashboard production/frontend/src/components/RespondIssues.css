@@ -1,0 +1,226 @@
+/* 1) Put watermark on the page itself */
+body {
+  background-color: #ffffff;
+  background-image: url('/Aquila.png');  /* or /aquila-watermark.png — whichever file you’re using */
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 48vw;                 /* tune size */
+  background-attachment: fixed;
+}
+
+/* 2) Make sure we are NOT drawing a second watermark via ::before */
+.respond-wrapper::before { display: none !important; }
+
+/* 3) Let the watermark show through by using translucent whites */
+.respond-wrapper { background-color: transparent !important; }
+
+.card {
+  background-color: rgba(255, 255, 255, 0.5) !important;  /* 75% white so watermark is always visible */
+  backdrop-filter: saturate(100%) blur(0px);                /* optional — keeps text crisp */
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Tables in this page use table.grid (keep .issues-table just in case) */
+table.grid,
+.issues-table {
+  background: transparent !important;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* Header row: soft translucent gray instead of opaque #fafafa */
+table.grid thead th,
+.issues-table th {
+  background: rgba(250, 250, 250, 0.75) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 10px;
+}
+
+/* Body cells: translucent white */
+table.grid tbody td,
+.issues-table td {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  padding: 10px;
+}
+
+/* Remove alternating solid zebra stripes (they would hide the watermark) */
+.issues-table tr:nth-child(even) { background: transparent !important; }
+
+/* Buttons—unchanged */
+button {
+  background-color: #e47200;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+button:hover { background-color: #cc6400; }
+
+/* Error banners can stay opaque (readability), or make them translucent too */
+.error {
+  background: rgba(254, 226, 226, 0.9);
+  border: 1px solid rgba(254, 202, 202, 0.9);
+  color: #991b1b;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* Modal overlay & modal (unchanged except for translucency option) */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 50;
+}
+
+.modal {
+  background: rgba(255, 255, 255, 0.92);  /* slightly translucent if you want watermark faintly visible under modal */
+  padding: 20px;
+  border-radius: 10px;
+  width: 70vw; max-width: 1400px; min-width: 720px; max-height: 85vh;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+
+.modal-body { overflow: auto; max-height: 65vh; padding-top: 10px; }
+
+.pill.open { background:#fffbeb; color:#92400e; }        /* light yellow */
+.pill.sentback { background:#fef2f2; color:#991b1b; }    /* soft red */
+.pill.rollforward { background:#e0f2fe; color:#075985; } /* light blue */
+.pill.complete { background:#ecfdf5; color:#065f46; }    /* green */
+.pill.submitted { background:#fff7ed; color:#9a3412; }   /* orange */
+
+.btn.primary { background:#e47200; color:#fff; border:none; }
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 6px 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fafafa;
+  margin-bottom: 12px;
+}
+.kv-key { font-weight: 600; color: #374151; white-space: nowrap; }
+.kv-val { white-space: pre-wrap; }
+
+/* Table must be fixed so header widths apply */
+.grid { table-layout: fixed; }
+
+/* Make the resize handle visible and easy to grab */
+.grid thead th { position: relative; }
+.col-resizer{
+  position:absolute; right:0; top:0; width:8px; height:100%;
+  cursor:col-resize; user-select:none;
+  /* visual grip */
+  background-image: linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,.08) 50%, rgba(0,0,0,0) 100%);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.grid thead th:hover .col-resizer{ background-image: linear-gradient(to right, rgba(0,0,0,0) 0, rgba(0,0,0,.18) 50%, rgba(0,0,0,0) 100%); }
+
+.raw-card { margin-top: 12px; }
+.raw-grid {
+  display: grid; grid-template-columns: 240px 1fr; gap: 6px 12px;
+  border: 1px solid #eee; border-radius: 8px; padding: 10px; background: #fafafa;
+}
+.raw-row .k { font-weight: 600; color: #374151; white-space: nowrap; }
+.raw-row .v { white-space: pre-wrap; }
+
+.excel-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 240px) 1fr;
+  gap: 6px 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.excel-kv-label {
+  font-weight: 600;
+  color: #333;
+  word-break: break-word;
+}
+
+.excel-kv-value {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.respond-table {
+  width: 100%;
+  table-layout: fixed; /* ensures column widths are enforced */
+  border-collapse: collapse;
+}
+
+.respond-table th, .respond-table td {
+  border-bottom: 1px solid #ddd;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+.td-wrap {
+  white-space: normal;
+  word-break: break-word; /* wrap long content */
+}
+
+.th-resizable .th-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.col-resizer {
+  width: 6px;
+  cursor: col-resize;
+  user-select: none;
+}
+
+.excel-columns {
+  margin-bottom: 16px;
+}
+
+.excel-columns h4 {
+  margin: 0 0 8px;
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 6px 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fafafa;
+}
+
+.kv-key {
+  font-weight: 600;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.kv-val {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* ===== Sticky table header for Respond to Issues ===== */
+.grid.sticky-head thead th,
+.grid.sticky-head thead td {
+  position: sticky;
+  top: var(--table-header-offset, 0px); /* tweak if you want it below any local toolbar */
+  background: #fff;                     /* solid bg so text stays readable over watermark */
+  z-index: 5;                           /* above body cells */
+  /* subtle bottom rule */
+  box-shadow: inset 0 -1px 0 #e5e7eb, 0 1px 0 rgba(0, 0, 0, 0.03);
+}
+
+/* keep the column-resize handle clickable above the sticky header */
+.grid.sticky-head th .col-resizer {
+  z-index: 6;
+}
+
+

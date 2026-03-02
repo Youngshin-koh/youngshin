@@ -1,0 +1,42 @@
+.hd-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  /* center the block */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.hd-header__center {
+  text-align: center;
+  line-height: 1.2;
+}
+
+.hd-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #e47200; /* HD orange */
+}
+
+@media (min-width: 1024px) {
+  .hd-title { font-size: 24px; }
+}
+
+.hd-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Hide any legacy logo slots if they exist */
+.hd-header__left,
+.hd-header__right,
+.hd-logo,
+.project-logo {
+  display: none !important;
+}

@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* ensure full-screen HTML/body */
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+}
+
+/* override the .login-page so it really fills & centers */
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* full viewport */
+  width: 100vw;
+  height: 100vh;
+
+  /* full-bleed background */
+  background: url('/background.png') center center / cover no-repeat;
+}
+
+/* keep the rest of your card styling */
+.login-card {
+  background: white;
+  padding: 2rem;
+  border-radius: .5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  text-align: center;
+}
+
+/* White background + Aquila watermark */
+body.aquila-watermark {
+  background-color: #fff; /* solid white */
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/public/aquila-watermark.png") center center / 45% no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+#root { position: relative; z-index: 1; }
+
+
+/* Ensure table columns are resizable */
+.grid { table-layout: fixed; }
+
+.grid thead th { position: relative; }
+
+.col-resizer {
+  position: absolute;
+  right: 0; top: 0;
+  width: 10px; height: 100%;
+  cursor: col-resize;
+  user-select: none;
+  background: rgba(0,0,0,0.15);
+  opacity: .3;
+}
+.grid thead th:hover .col-resizer {
+  opacity: .6;
+}
+

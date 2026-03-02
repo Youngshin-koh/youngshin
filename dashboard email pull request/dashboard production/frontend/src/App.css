@@ -1,0 +1,84 @@
+/* src/App.css */
+/* ---- Login page ---- */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('/background.png') center/cover no-repeat;
+}
+.login-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+.login-logo {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  height: 40px;
+}
+.login-title {
+  color: #DE6500; /* orange */
+  margin-bottom: 1.5rem;
+}
+.login-form input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+}
+.login-form button {
+  width: 100%;
+  padding: 0.75rem;
+  background: #DE6500;
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ---- Dashboard layout ---- */
+.app-layout {
+  display: flex;
+  height: 100vh;
+}
+.content-pane {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+/* in App.css */
+.sidebar {
+  width: 240px;
+  background: white;
+  border-right: 1px solid #ddd;
+  padding: 1rem;
+}
+.sidebar-logo {
+  display: block;
+  margin: 0 auto 1rem;
+  height: 50px;
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+.sidebar li + li {
+  margin-top: 0.75rem;
+}
+.sidebar a {
+  text-decoration: none;
+  color: #333;
+}
+.sidebar a.active-link {
+  font-weight: bold;
+  color: #DE6500;
+}

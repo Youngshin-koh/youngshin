@@ -1,0 +1,16 @@
+fastapi==0.115.5
+starlette==0.41.3
+uvicorn[standard]==0.30.6
+pydantic==2.11.9
+pydantic-settings==2.10.1
+python-multipart==0.0.20
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1                 # <- was 4.1.3; 4.0.1 avoids Passlib probe warning
+python-jose[cryptography]==3.5.0
+email-validator==2.3.0
+pandas==2.3.2
+openpyxl==3.1.5
+requests==2.32.5
+aiofiles==24.1.0
+python-dotenv==1.1.1
+reportlab==4.4.4

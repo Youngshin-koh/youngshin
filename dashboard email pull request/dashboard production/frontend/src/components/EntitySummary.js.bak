@@ -1,0 +1,95 @@
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { useEffect, useMemo, useState } from "react";
+import { useFilters } from "../context/FiltersContext";
+import { getEntitySummary, exportEntitySummary } from "../services/api";
+export default function EntitySummary() {
+    const token = localStorage.getItem("token") || "";
+    const { filters, currentPeriodLabel, lastFileLabel } = useFilters();
+    const [rows, setRows] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [q, setQ] = useState("");
+    // ---- load data (unchanged, but sets once) ----
+    useEffect(() => {
+        let alive = true;
+        setLoading(true);
+        (async () => {
+            try {
+                const data = await getEntitySummary(token, {
+                    entities: filters.entities,
+                    period: filters.period,
+                });
+                if (alive)
+                    setRows(Array.isArray(data) ? data : []);
+            }
+            finally {
+                if (alive)
+                    setLoading(false);
+            }
+        })();
+        return () => { alive = false; };
+    }, [token, filters.entities, filters.period]);
+    // ---- local, instant filtering ----
+    const filtered = useMemo(() => {
+        const s = q.trim().toLowerCase();
+        if (!s)
+            return rows;
+        return rows.filter(r => (r.entity || "").toLowerCase().includes(s));
+    }, [rows, q]);
+    const downloadExcel = async () => {
+        try {
+            const blob = await exportEntitySummary(token, {
+                entities: filters.entities,
+                period: filters.period,
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "entity_summary.xlsx";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+        catch (e) {
+            alert((e === null || e === void 0 ? void 0 : e.message) || "Export failed");
+        }
+    };
+    const Pill = ({ value, kind }) => (_jsx("span", { className: `pill ${kind}`, children: value !== null && value !== void 0 ? value : 0 }));
+    return (_jsxs("div", { className: "entity-summary respond-wrapper", children: [_jsxs("div", { className: "page-title", children: ["Entity Summary \u2022 ", _jsx("span", { children: currentPeriodLabel })] }), _jsx("div", { className: "subtle", children: loading ? "Loading…" : _jsxs(_Fragment, { children: ["Showing ", _jsx("b", { children: filtered.length }), " ", filtered.length === 1 ? "entity" : "entities"] }) }), _jsxs("div", { className: "topbar", children: [_jsx("input", { className: "search", placeholder: "Search entity\u2026", value: q, onChange: (e) => setQ(e.target.value) }), _jsxs("div", { className: "actions", children: [lastFileLabel && _jsxs("span", { className: "muted", style: { marginRight: 12 }, children: ["Last refresh: ", lastFileLabel] }), _jsx("button", { className: "btn", onClick: downloadExcel, children: "Download (Excel)" })] })] }), _jsx("div", { className: "card", children: _jsx("div", { className: "table-scroll", children: _jsxs("table", { className: "grid", children: [_jsxs("colgroup", { children: [_jsx("col", { style: { width: "460px" } }), "   ", _jsx("col", { style: { width: "120px" } }), _jsx("col", { style: { width: "120px" } }), _jsx("col", { style: { width: "140px" } }), _jsx("col", { style: { width: "160px" } }), _jsx("col", { style: { width: "160px" } }), _jsx("col", { style: { width: "120px" } }), _jsx("col", { style: { width: "120px" } })] }), _jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { children: "Entity" }), _jsx("th", { children: "Open" }), _jsx("th", { children: "Submitted" }), _jsx("th", { children: "Sent Back" }), _jsx("th", { children: "Rollforward (Prev)" }), _jsx("th", { children: "Rollforward (Curr)" }), _jsx("th", { children: "Complete" }), _jsx("th", { children: "Total" })] }) }), _jsxs("tbody", { children: [filtered.map((r, i) => {
+                                        var _a;
+                                        return (_jsxs("tr", { children: [_jsx("td", { className: "entity-cell", children: r.entity }), _jsx("td", { children: _jsx(Pill, { value: r.open, kind: "open" }) }), _jsx("td", { children: _jsx(Pill, { value: r.submitted, kind: "submitted" }) }), _jsx("td", { children: _jsx(Pill, { value: r.sent_back, kind: "sentback" }) }), _jsx("td", { children: _jsx(Pill, { value: r.rf_prev, kind: "roll" }) }), _jsx("td", { children: _jsx(Pill, { value: r.rf_curr, kind: "roll" }) }), _jsx("td", { children: _jsx(Pill, { value: r.complete, kind: "complete" }) }), _jsx("td", { children: (_a = r.total) !== null && _a !== void 0 ? _a : 0 })] }, `${r.entity}|${i}`));
+                                    }), !loading && filtered.length === 0 && (_jsx("tr", { children: _jsx("td", { colSpan: 8, className: "empty", children: "No data to show." }) }))] })] }) }) }), _jsx("style", { children: `
+        .entity-summary { position: relative; z-index: 1; padding: 8px 12px 24px; }
+        .respond-wrapper::before {
+          content: ""; position: fixed; inset: 0; pointer-events: none;
+          background-image: url("/aquila-watermark.png");
+          background-repeat: no-repeat; background-position: 50% 50%;
+          background-size: 60vw; opacity: .10; z-index: 0;
+        }
+        .page-title { font-size: 20px; font-weight: 600; margin: 4px 0 2px; }
+        .subtle { color:#6b7280; margin: 0 0 10px; font-size:12px; }
+        .topbar { display:flex; gap:12px; align-items:center; justify-content: space-between; margin: 6px 0 10px; }
+        .search { flex:1; border:1px solid #e5e7eb; padding:8px 10px; border-radius:8px; }
+        .actions { display:flex; align-items:center; gap:8px; }
+        .muted { color:#6b7280; font-size:12px; white-space:nowrap; }
+        .btn { border:1px solid #e5e7eb; background:#fff; padding:6px 10px; border-radius:8px; cursor:pointer; }
+
+        .card { background: rgba(255,255,255,.90); border: 1px solid #eee; border-radius: 10px; }
+        .table-scroll { overflow:auto; }
+        table.grid { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; } /* fixed layout */
+        thead th { text-align: left; background: rgba(250,250,250,.90); border-bottom: 1px solid #eee; padding: 10px; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+        tbody td { padding: 10px; border-top: 1px solid #f3f4f6; vertical-align: top; background: rgba(255,255,255,.90); }
+        /* Entity column can wrap, others keep pills centered */
+        .entity-cell { white-space: normal; word-break: break-word; }
+        td:not(.entity-cell) { text-align:center; }
+
+        .empty { color:#6b7280; font-style: italic; text-align:center; }
+
+        .pill { display:inline-block; min-width: 28px; padding: 2px 8px; border-radius: 999px; font-size: 12px; text-align:center; }
+        .pill.open { background:#fffbeb; color:#92400e; }
+        .pill.submitted { background:#eff6ff; color:#1e40af; }
+        .pill.sentback { background:#fef3f2; color:#b42318; }
+        .pill.roll { background:#eef2ff; color:#3730a3; }
+        .pill.complete { background:#ecfdf5; color:#047857; }
+      ` })] }));
+}
